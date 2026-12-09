@@ -1,0 +1,27 @@
+runtime:
+  device: auto
+  batch_size: 4
+  seed: 42
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+video:
+  segment_duration: 2
+  stride: 2
+  min_segment_duration: 0.5
+  frames_per_segment: 16
+  image_size: 224
+  sample_rate: 16000
+model:
+  name: resnet_lstm
+  pretrained: true
+  freeze_encoder: true
+  hidden_size: 256
+  num_layers: 2
+  dropout: 0.2
+highlights:
+  score_threshold: 0.6
+  min_duration: 4
+  max_duration: 60
+  merge_gap: 2
+  padding_before: 3
+  padding_after: 3

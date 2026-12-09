@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "records": [
+    {
+      "video_id": "stream_001",
+      "video_path": "../data/raw/stream_001.mp4",
+      "group_id": "session_001",
+      "fully_annotated": false,
+      "annotations": [
+        {"start": 0, "end": 10, "importance": 0, "category": "neutral"},
+        {"start": 10, "end": 18, "importance": 4, "category": "gameplay"}
+      ]
+    }
+  ]
+}

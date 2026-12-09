@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "video-highlight-ai"
+version = "0.1.0"
+description = "Reproducible video highlight learning and inference"
+requires-python = ">=3.12,<3.14"
+dependencies = ["torch==2.7.1", "torchvision==0.22.1", "numpy>=1.26,<3", "opencv-python>=4.10,<5", "pydantic>=2.10,<3", "PyYAML>=6,<7", "pandas>=2.2,<3", "scikit-learn>=1.5,<2", "matplotlib>=3.9,<4"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.9,<7"]
+transformers = ["transformers>=4.48,<5"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+video-highlight = "video_highlight.cli.commands:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/video_highlight"]
+
+[tool.pytest.ini_options]
+addopts = "--capture=sys"
+# Qt/FFmpeg keeps native stderr handles; fd capture caused 0xc0000008 on Windows.
+testpaths = ["tests"]
+markers = ["integration: local media and neural network integration", "pretrained: downloads pretrained weights (opt-in)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
